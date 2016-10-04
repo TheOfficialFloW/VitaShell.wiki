@@ -12,26 +12,32 @@ This guide is designed to help a developer compile VitaShell. This guide will wo
 ### Instructions
 
 1. Download Msys2 from https://msys2.github.io/ and install it. Either the x64 or x86 versions will work.
-2. Follow all installation instructions from https://github.com/vitadev/vdpm. 
-
- ```
+2. Follow all installation instructions from https://github.com/vitadev/vdpm.
+  
+  ```
 pacman -Syu
 pacman -S git
 git clone https://github.com/vitadev/vdpm
 cd vdpm
-cp config.sample config
+mv config.sample config
 ./bootstrap-vitasdk.sh # skip this step if you already have vitasdk installed
-                       # to /usr/local/vitasdk and have $VITASDK set
-export VITASDK=/usr/local/vitasdk # define $VITASDK if you havent already
-export PATH=$VITASDK/bin:$PATH # add vitasdk tool to $PATH if you havent already
+                           # to /usr/local/vitasdk and have $VITASDK set
+export VITASDK=/usr/local/vitasdk # define $VITASDK in ~/.bashrc if you haven't already
+export PATH=$VITASDK/bin:$PATH    # add vitasdk tool to $PATH if you haven't already
 ./install-all.sh
- ```
+  ```
 3. Download and install prerequisites:
   1. Download and extract the EasyRPG Vita toolchain from https://ci.easyrpg.org/view/Toolchains/job/toolchain-vita/ into   your VITASDK directory. Ignore symlink errors.
-  2. Clone, complie and install libftpvita libraries
+  2. Clone, complie and install libftpvita and Onigmo libraries.
   ```
 git clone https://github.com/xerpi/libftpvita
 cd libftpvita
+make install
+
+git clone https://github.com/k-takata/Onigmo.git 
+cd Onigmo
+./configure  --disable-shared --enable-static --host=arm-vita-eabi --prefix=/usr/local/vitasdk/arm-vita-eabi
+make
 make install
   ```
 
@@ -39,6 +45,8 @@ make install
  ```
 git clone https://github.com/TheOfficialFloW/VitaShell
 cd VitaShell
-make clean
+mkdir build
+cd build
+cmake ..
 make
  ```
