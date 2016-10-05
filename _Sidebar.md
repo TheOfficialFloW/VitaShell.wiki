@@ -4,4 +4,4 @@
 [Multi-Language](https://github.com/TheOfficialFloW/VitaShell/wiki/Multi-Language)
 
 [Revision History](https://github.com/TheOfficialFloW/VitaShell/wiki/Revision-History) <br />
-[For Developers Only](https://github.com/TheOfficialFloW/VitaShell/wiki/For-Developers-Only)
+[For Developers Only](https://github.com/TheOfficialFloW/VitaShell/wiki/Developers)
